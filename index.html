@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para o Amor da Minha Vida ❤️</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Playfair Display', 'Georgia', 'Segoe UI', serif;
+        }
+
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #fff0f3 0%, #ffccd5 100%);
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* Corações elegantes de fundo */
+        .background-hearts {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            top: 0;
+            left: 0;
+            z-index: 1;
+        }
+
+        .heart-bg {
+            position: absolute;
+            bottom: -100px;
+            font-size: 20px;
+            color: rgba(255, 75, 110, 0.25);
+            animation: float 7s ease-in-out infinite;
+            user-select: none;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0) rotate(0deg) translateX(0); opacity: 0; }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { transform: translateY(-115vh) rotate(360deg) translateX(50px); opacity: 0; }
+        }
+
+        /* Card Principal Luxuoso */
+        .container {
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(15px);
+            padding: 50px 40px;
+            border-radius: 24px;
+            box-shadow: 0 20px 50px rgba(255, 75, 110, 0.15);
+            text-align: center;
+            max-width: 550px;
+            width: 90%;
+            z-index: 10;
+            border: 1px solid rgba(255, 255, 255, 0.6);
+            transition: all 0.5s ease;
+        }
+
+        .main-heart {
+            font-size: 50px;
+            color: #ff4b6e;
+            animation: pulse 2s infinite;
+            margin-bottom: 25px;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); filter: drop-shadow(0 0 0px rgba(255,75,110,0)); }
+            50% { transform: scale(1.08); filter: drop-shadow(0 0 10px rgba(255,75,110,0.3)); }
+            100% { transform: scale(1); filter: drop-shadow(0 0 0px rgba(255,75,110,0)); }
+        }
+
+        h1 {
+            color: #c9184a;
+            font-size: 28px;
+            margin-bottom: 25px;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+        }
+
+        .letter-text {
+            color: #4a4a4a;
+            font-size: 16.5px;
+            line-height: 1.8;
+            margin-bottom: 20px;
+            text-align: justify;
+            text-justify: inter-word;
+            font-family: 'Segoe UI', Roboto, sans-serif;
+        }
+
+        .highlight-box {
+            background: rgba(255, 182, 193, 0.2);
+            border-left: 4px solid #ff4b6e;
+            padding: 15px;
+            border-radius: 4px 12px 12px 4px;
+            margin: 25px 0;
+            font-style: italic;
+            text-align: center;
+            font-size: 18px;
+            color: #c9184a;
+        }
+
+        /* Botões Lado a Lado */
+        .btn-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 30px;
+            margin-top: 35px;
+            position: relative;
+            min-height: 60px;
+            width: 100%;
+        }
+
+        .btn {
+            padding: 14px 40px;
+            font-size: 18px;
+            font-weight: 600;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: transform 0.2s, background-color 0.3s, box-shadow 0.3s;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+            letter-spacing: 0.5px;
+        }
+
+        #btn-sim {
+            background: linear-gradient(135deg, #ff4b6e 0%, #ff758f 100%);
+            color: white;
+        }
+
+        #btn-sim:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 25px rgba(255, 75, 110, 0.3);
+        }
+
+        #btn-nao {
+            background-color: #6c757d;
+            color: white;
+            transition: all 0.15s ease;
+        }
+
+        /* Tela de Sucesso */
+        .success-message {
+            display: none;
+        }
+
+        .success-message h2 {
+            color: #ff4b6e;
+            font-size: 32px;
+            margin-bottom: 20px;
+        }
+
+        /* Informação Discreta da Música */
+        .music-info {
+            position: absolute;
+            bottom: 25px;
+            font-size: 13px;
+            color: #a3a3a3;
+            z-index: 10;
+            background: rgba(255,255,255,0.6);
+            padding: 6px 16px;
+            border-radius: 20px;
+            backdrop-filter: blur(5px);
+            pointer-events: none;
+        }
+    </style>
+    <!-- Importando fonte elegante -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,400&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <!-- MÚSICA DE PIANO DE FUNDO -->
+    <audio id="background-music" loop>
+        <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-3.mp3" type="audio/mp3">
+    </audio>
+
+    <div class="music-info">
+        ✨ Toque em qualquer lugar para ouvir a melodia de piano
+    </div>
+
+    <div class="background-hearts" id="bg-hearts"></div>
+
+    <div class="container" id="main-card">
+        <!-- TELA DO PEDIDO (CARTA) -->
+        <div id="asking-screen">
+            <div class="main-heart">❤️</div>
+            <h1>Minha Vida...</h1>
+            
+            <div class="letter-text">
+                Estar ao seu lado é a melhor certeza que o meu coração já teve. Cada momento que compartilhamos, cada risada e até os dias mais simples ganham um significado completamente diferente quando estou com você. Você trouxe paz, luz e uma alegria que eu nunca imaginei que viveria.
+            </div>
+            
+            <div class="letter-text">
+                Falar com o seu pai foi um dos momentos mais importantes e marcantes para mim. Ver o respeito, o carinho e o cuidado que existem na sua família só me deu mais orgulho da mulher incrível que você é. A alegria que senti quando ele me aceitou não cabe em palavras; foi a validação de que estamos construindo algo sério, bonito e com a benção de quem você tanto ama.
+            </div>
+
+            <div class="letter-text">
+                Tudo isso é infinitamente especial para mim. Este momento representa muito mais que um pedido, é o nosso novo começo. Estou com o coração transbordando de felicidade e muito entusiasmado com tudo o que o futuro nos reserva.
+            </div>
+
+            <div class="highlight-box">
+                Diante de tudo isso, só me resta uma pergunta...
+            </div>
+            
+            <p style="font-size: 19px; color: #c9184a; font-weight: bold; margin-bottom: 25px; font-family: 'Segoe UI', sans-serif;">
+                Você aceita namorar comigo?
+            </p>
+            
+            <div class="btn-container">
+                <button class="btn" id="btn-sim" onclick="acceptProposal()">SIM!</button>
+                <button class="btn" id="btn-nao" onmouseover="moveNoButton()" onclick="moveNoButton()">Não</button>
+            </div>
+        </div>
+
+        <!-- TELA DE SUCESSO -->
+        <div id="success-screen" class="success-message">
+            <div class="main-heart">✨💍✨</div>
+            <h2>O nosso novo começo! ❤️</h2>
+            <p class="letter-text" style="text-align: center;">
+                Você acabou de me fazer o homem mais feliz do mundo inteiro! Prometo honrar o seu amor, te cuidar em cada detalhe e fazer valer a pena cada segundo dessa nova jornada. 
+            </p>
+            <p style="font-size: 26px; font-weight: bold; color: #ff4b6e; margin-top: 20px; font-family: 'Playfair Display', serif;">
+                Eu te amo para sempre! 🥰
+            </p>
+        </div>
+    </div>
+
+    <script>
+        const music = document.getElementById('background-music');
+
+        function playMusic() {
+            music.play().catch(e => console.log("Áudio aguardando interação."));
+        }
+
+        // Toca o piano no primeiro clique na página
+        document.body.addEventListener('click', playMusic, { once: true });
+
+        // Faz o botão "Não" fugir sem travar na tela
+        function moveNoButton() {
+            playMusic();
+            const btnNao = document.getElementById('btn-nao');
+            
+            const x = Math.random() * (window.innerWidth - btnNao.offsetWidth - 60) + 30;
+            const y = Math.random() * (window.innerHeight - btnNao.offsetHeight - 60) + 30;
+            
+            btnNao.style.position = 'fixed';
+            btnNao.style.left = x + 'px';
+            btnNao.style.top = y + 'px';
+            btnNao.style.zIndex = '999';
+        }
+
+        // Ação ao clicar no SIM
+        function acceptProposal() {
+            document.getElementById('asking-screen').style.display = 'none';
+            document.getElementById('success-screen').style.display = 'block';
+            document.body.style.background = "linear-gradient(135deg, #ffccd5 0%, #ff4b6e 100%)";
+            setInterval(createHeart, 80);
+        }
+
+        // Gerador de elementos flutuantes
+        const bgHeartsContainer = document.getElementById('bg-hearts');
+        const heartIcons = ['❤️', '💖', '✨', '🌸', '💕', '💍'];
+
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('heart-bg');
+            heart.innerText = heartIcons[Math.floor(Math.random() * heartIcons.length)];
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.animationDuration = (Math.random() * 4 + 4) + 's';
+            heart.style.fontSize = (Math.random() * 20 + 16) + 'px';
+            
+            bgHeartsContainer.appendChild(heart);
+            setTimeout(() => { heart.remove(); }, 7000);
+        }
+
+        setInterval(createHeart, 500);
+    </script>
+</body>
+</html>
